@@ -18,6 +18,9 @@ export default function App() {
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
 
+
+  // sivun latauksen yhteydessä lataa tiedot esimerkkikaupungista Zocca
+
   useEffect(() => {
     async function getWeather(): Promise<void> {
       try {
@@ -41,6 +44,7 @@ export default function App() {
     getWeather();
   }, []);
 
+  // ladataan muu kaupunki input hakukentässä
   async function handleFetch(city: string) {
     const cityName=city.trim();
     if (!cityName) {
