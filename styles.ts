@@ -27,14 +27,21 @@ const styles = StyleSheet.create({
     padding: 8,
     fontSize: 22,
   },
-    row: {
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
     textAlign: 'center',
     borderRadius: 5,
     padding: 16,
-    marginBottom: 12,
-  }
+    marginBottom: 0,
+  },
+  description: {
+    textAlign: 'center',
+    alignItems: 'center',
+    padding: 0,
+    fontSize: 12,
+    color: 'grey'
+    },
 });
 
 export default styles
