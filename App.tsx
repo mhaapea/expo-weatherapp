@@ -3,13 +3,9 @@ import { Text, View, Image, TextInput, Button } from 'react-native';
 import styles from './styles';
 import type { WeatherResponse } from './types/weatherTypes';
 import { useState, useEffect } from 'react';
-// import * as dotenv from "dotenv";
-// require('dotenv').config({ path: __dirname+'/.env' });
 
-// const api_key = `${process.env.API_KEY}`;
-// en saanut toimimaan dotenv, api avain palautuksessa
-
-const api_key = '';
+const api_key = process.env.EXPO_PUBLIC_API_KEY
+//const api_key = '';
 
 export default function App() {
 
@@ -87,6 +83,9 @@ export default function App() {
     <View style={styles.container}>
       <StatusBar style="auto" />
       <Text style={styles.title}>Sää sovellus</Text>
+      <Text style={styles.description}>
+        Kirjoita kaupungin nimi hakukenttään hakeaksesi säätiedot
+      </Text>
       <View style={styles.row}>
       <TextInput
         style={styles.input}
@@ -96,11 +95,13 @@ export default function App() {
       />
       <Button title='Hae' onPress={() => handleFetch(input)}></Button>
       </View>
-      <Text style={styles.text}>Sää paikassa: {weather?.name}</Text>
+      <Text style={styles.text}>Sää paikassa {weather?.name}</Text>
       <Text style={styles.text}>Lämpötila: {weather?.main.temp}</Text>
       <Text style={styles.text}>Tuntuu: {weather?.main.feels_like}</Text>
       <Text style={styles.text}>Tuuli {weather?.wind.speed} m/s</Text>
-      <Text style={styles.text}>{weather?.weather[0].description}</Text>
+      <Text style={styles.description}>
+        ({weather?.weather[0].description})
+        </Text>
     </View>
   );
 }
